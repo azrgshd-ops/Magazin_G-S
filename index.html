@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gadget Service — аксессуары для техники</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(160deg, #070b26 0%, #10123f 45%, #1c1150 80%, #12082e 100%);
+    background-attachment: fixed;
+    color:#e8ecff;
+    min-height:100vh;
+    padding:16px;
+  }
+
+  /* ===== ОБЛОЖКА ===== */
+  .cover {
+    background: radial-gradient(circle at 50% 35%, #141a4d 0%, #0a0d2e 60%, #070a24 100%);
+    border:1px solid rgba(80,120,255,.18);
+    border-radius:24px;
+    padding:28px 18px 30px;
+    text-align:center;
+    box-shadow:0 8px 40px rgba(0,0,0,.55);
+    overflow:hidden;
+    position:relative;
+  }
+  .cover .logo { display:flex; align-items:center; justify-content:center; gap:10px; }
+  .cover .logo-mark {
+    width:38px; height:38px; border-radius:10px;
+    background: linear-gradient(135deg,#2dd4d4,#3b82f6);
+    color:#fff; font-weight:800; font-size:22px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .cover .logo-name { font-size:26px; font-weight:800; letter-spacing:2px; color:#f4f6ff; }
+  .cover .tagline { margin-top:6px; font-size:13px; letter-spacing:2.5px; color:#9aa3c9; }
+  .cover .cover-title { margin-top:22px; font-size:16px; font-weight:800; letter-spacing:1.5px; color:#e8ecff; }
+  .phone-wrap { display:flex; align-items:center; justify-content:center; gap:14px; margin:20px 0 4px; }
+  .cover .side { font-size:12px; font-weight:700; color:#cdd3ee; max-width:130px; line-height:1.5; }
+  .phone {
+    width:110px; height:200px; border-radius:18px; flex-shrink:0;
+    background: linear-gradient(160deg,#0d1230,#05081c);
+    border:3px solid #1b2452;
+    box-shadow: 0 0 40px rgba(45,212,212,.35), 0 0 80px rgba(124,58,237,.25), inset 0 0 24px rgba(45,212,212,.15);
+    position:relative;
+  }
+  .phone::before { content:''; position:absolute; top:8px; left:50%; transform:translateX(-50%); width:34px; height:8px; border-radius:6px; background:#02040f; }
+  .cover .check { text-align:left; font-size:12px; color:#e8ecff; line-height:1.6; max-width:150px; }
+  .cover .check b { color:#2dd4d4; }
+  .cover .cta { margin-top:26px; font-size:20px; font-weight:800; color:#f4f6ff; letter-spacing:.5px; line-height:1.4; }
+
+  /* ===== КНОПКА КАТАЛОГА ===== */
+  .catalog-btn {
+    display:block; width:100%;
+    margin:26px 0 8px;
+    padding:18px; border:none; border-radius:16px;
+    background: linear-gradient(135deg,#2dd4d4,#1fb6c9);
+    color:#062a3a; font-size:20px; font-weight:800;
+    cursor:pointer; box-shadow:0 6px 24px rgba(45,212,212,.3);
+    transition: transform .15s;
+  }
+  .catalog-btn:active { transform:scale(.97); }
+
+  /* ===== СОЦСЕТИ ===== */
+  .socials-title { margin:26px 0 16px; text-align:center; font-size:22px; font-weight:800; letter-spacing:2px; color:#2dd4d4; }
+  .socials { display:flex; flex-wrap:wrap; gap:14px; justify-content:center; }
+  .soc {
+    padding:14px 34px; border-radius:14px; text-decoration:none;
+    font-size:17px; font-weight:700; color:#fff;
+    transition: transform .15s, filter .15s;
+  }
+  .soc:hover { transform:translateY(-2px); filter:brightness(1.1); }
+  .soc.insta { background: linear-gradient(45deg,#f9ce34,#ee2a7b 55%,#6228d7); }
+  .soc.tiktok { background:#000; border:2px solid #2dd4d4; color:#2dd4d4; }
+  .soc.telegram { background:#229ED9; }
+
+  /* ===== КАТАЛОГ ===== */
+  .catalog { margin-top:26px; }
+  .catalog h2 { text-align:center; color:#2dd4d4; font-size:24px; margin-bottom:18px; letter-spacing:1px; }
+  .product {
+    background: linear-gradient(150deg, #141a4d 0%, #0e1240 100%);
+    border:1px solid rgba(80,120,255,.15);
+    border-radius:20px;
+    padding:20px;
+    margin-bottom:18px;
+    box-shadow:0 6px 24px rgba(0,0,0,.4);
+  }
+  .product h3 { color:#2dd4d4; font-size:22px; margin-bottom:6px; }
+  .product p { color:#aeb6dd; font-size:15px; margin-bottom:10px; }
+  .product .price { color:#2dd4d4; font-size:26px; font-weight:800; margin-bottom:14px; }
+  .buy-btn {
+    padding:13px 40px; border:none; border-radius:12px;
+    background: linear-gradient(135deg,#2dd4d4,#1fb6c9);
+    color:#062a3a; font-size:17px; font-weight:800;
+    cursor:pointer; box-shadow:0 4px 16px rgba(45,212,212,.35);
+    transition: transform .15s;
+  }
+  .buy-btn:active { transform:scale(.95); }
+
+  /* ===== ФОРМА ЗАКАЗА ===== */
+  .overlay {
+    display:none; position:fixed; inset:0;
+    background:rgba(4,6,20,.8); z-index:10;
+    align-items:center; justify-content:center; padding:16px;
+  }
+  .modal {
+    background:linear-gradient(150deg,#141a4d,#0e1240);
+    border:1px solid rgba(80,120,255,.2);
+    border-radius:20px; padding:24px; width:100%; max-width:380px;
+    max-height:90vh; overflow-y:auto;
+  }
+  .modal h3 { color:#2dd4d4; margin-bottom:16px; font-size:20px; }
+  .modal label { display:block; font-size:13px; color:#aeb6dd; margin:12px 0 4px; }
+  .modal input, .modal select {
+    width:100%; padding:12px; border-radius:10px; border:1px solid rgba(80,120,255,.3);
+    background:#0a0d2e; color:#e8ecff; font-size:15px;
+  }
+  .radio-row { display:flex; gap:10px; margin-top:6px; }
+  .radio-row label {
+    flex:1; text-align:center; padding:10px; border-radius:10px;
+    border:1px solid rgba(80,120,255,.3); color:#aeb6dd; cursor:pointer; font-size:14px;
+  }
+  .radio-row input { display:none; }
+  .radio-row input:checked + span { color:#2dd4d4; font-weight:700; }
+  .modal .actions { display:flex; gap:10px; margin-top:20px; }
+  .btn-main, .btn-cancel { flex:1; padding:13px; border-radius:12px; border:none; font-size:15px; font-weight:700; cursor:pointer; }
+  .btn-main { background:linear-gradient(135deg,#2dd4d4,#1fb6c9); color:#062a3a; }
+  .btn-cancel { background:transparent; border:1px solid rgba(80,120,255,.4); color:#aeb6dd; }
+
+  /* ===== ОПЛАТА ===== */
+  .pay-box { text-align:center; }
+  .pay-box .sum { color:#2dd4d4; font-size:22px; font-weight:800; margin:10px 0; }
+  .pay-box .number {
+    font-size:20px; font-weight:700; color:#e8ecff; letter-spacing:1px;
+    background:#0a0d2e; border:1px solid rgba(80,120,255,.3);
+    border-radius:12px; padding:14px; margin:12px 0;
+  }
+  .timer { color:#aeb6dd; font-size:18px; font-weight:700; margin:10px 0; }
+  .paid-btn {
+    width:100%; margin-top:14px; padding:14px; border:none; border-radius:12px;
+    background:linear-gradient(135deg,#2dd4d4,#1fb6c9);
+    color:#062a3a; font-size:16px; font-weight:800; cursor:pointer;
+  }
+
+  .success { text-align:center; }
+  .success .big { font-size:26px; color:#2dd4d4; font-weight:800; margin-bottom:10px; }
+  .success p { color:#aeb6dd; margin-bottom:14px; }
+  .status-line {
+    font-size:17px; font-weight:800; letter-spacing:.5px;
+    padding:12px; border-radius:12px; margin-bottom:16px;
+    background:#0a0d2e; border:1px solid rgba(80,120,255,.3);
+    color:#aeb6dd;
+  }
+  .status-line.ok   { color:#2dd4d4; border-color:#2dd4d4; }
+  .status-line.fail { color:#ff6b6b; border-color:#ff6b6b; }
+
+  footer { text-align:center; color:#8d95c4; font-size:14px; padding:34px 0 10px; }
+</style>
+</head>
+<body>
+
+<!-- ===== ОБЛОЖКА ===== -->
+<div class="cover">
+  <div class="logo">
+    <div class="logo-mark">G</div>
+    <div class="logo-name">GADGET SERVICE</div>
+  </div>
+  <div class="tagline">СТИЛЬ ДЛЯ ВАШЕЙ ТЕХНИКИ</div>
+  <div class="cover-title">АКСЕССУАРЫ ДЛЯ ВАШЕЙ ТЕХНИКИ</div>
+  <div class="phone-wrap">
+    <div class="side">КРАСИВЫЕ АКСЕССУАРЫ СПЕЦИАЛЬНО ДЛЯ ВАШЕГО СМАРТФОНА</div>
+    <div class="phone"></div>
+    <div class="check">
+      <b>✔</b> ГАРАНТИЯ КАЧЕСТВА<br>
+      <b>✔</b> ВЫГОДНЫЕ ЦЕНЫ БЕЗ СКРЫТЫХ ПЛАТЕЖЕЙ<br>
+      <b>✔</b> БЫСТРАЯ ОБРАБОТКА ЗАКАЗА
+    </div>
+  </div>
+  <div class="cta">ЗВОНИТЕ ИЛИ ПИШИТЕ<br>ПОМОЖЕМ ПРЯМО СЕЙЧАС</div>
+</div>
+
+<button class="catalog-btn" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Каталог товаров</button>
+
+<!-- ===== СОЦСЕТИ ===== -->
+<h2 class="socials-title">НАШИ СОЦСЕТИ</h2>
+<div class="socials">
+  <a class="soc insta" href="https://www.instagram.com/reel/DgSHWX4gfvE/?lqvp=MWJrYmQ2OGRjY3V2cA==" target="_blank">Instagram</a>
+  <a class="soc tiktok" href="https://www.tiktok.com/@gadget.service33?_r=1&_t=ZS-9BmUUO7t6Rx" target="_blank">TikTok</a>
+  <a class="soc telegram" href="https://t.me/+2fMNVi_ZJrNhY2Iy" target="_blank">Telegram</a>
+</div>
+
+<!-- ===== КАТАЛОГ ===== -->
+<div class="catalog" id="catalog">
+  <h2>КАТАЛОГ ТОВАРОВ</h2>
+  <div id="products"></div>
+</div>
+
+<!-- ===== ФОРМА ЗАКАЗА ===== -->
+<div class="overlay" id="orderOverlay">
+  <div class="modal">
+    <h3>Оформление заказа</h3>
+    <label>Ваше имя</label>
+    <input type="text" id="custName" placeholder="Имя">
+    <label>Телефон</label>
+    <input type="tel" id="custPhone" placeholder="+7 ___ ___ __ __">
+    <label>Как получите товар?</label>
+    <div class="radio-row">
+      <label><input type="radio" name="delivery" value="Доставка" checked><span>Доставка</span></label>
+      <label><input type="radio" name="delivery" value="Самовывоз"><span>Самовывоз</span></label>
+    </div>
+    <div id="addrWrap">
+      <label>Адрес доставки</label>
+      <input type="text" id="custAddr" placeholder="Улица, дом, квартира">
+    </div>
+    <label>Способ оплаты</label>
+    <div class="radio-row">
+      <label><input type="radio" name="payment" value="Наличные" checked><span>Наличные</span></label>
+      <label><input type="radio" name="payment" value="Перевод"><span>Перевод</span></label>
+    </div>
+    <div class="actions">
+      <button class="btn-main" onclick="submitOrder()">Оформить заказ</button>
+      <button class="btn-cancel" onclick="closeOrder()">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ОПЛАТА ПЕРЕВОДОМ ===== -->
+<div class="overlay" id="payOverlay">
+  <div class="modal pay-box">
+    <h3>Оплата переводом</h3>
+    <div>Переведите сумму на номер:</div>
+    <div class="number">+7 950 772 35 76</div>
+    <div class="sum" id="paySum"></div>
+    <div class="timer" id="payTimer">15:00</div>
+    <button class="paid-btn" onclick="paidDone()">Я оплатил(а)</button>
+  </div>
+</div>
+
+<!-- ===== УСПЕХ / СТАТУС ===== -->
+<div class="overlay" id="doneOverlay">
+  <div class="modal success">
+    <div class="big" id="doneTitle">Заказ принят!</div>
+    <div class="status-line" id="orderStatus">Ожидает подтверждения продавца…</div>
+    <p>Мы свяжемся с вами в ближайшее время.</p>
+    <button class="paid-btn" onclick="closeAll()">Готово</button>
+  </div>
+</div>
+
+<footer>Gadget Service © 2025 — стиль для вашей техники</footer>
+
+<script>
+// ===== НАСТРОЙКИ TELEGRAM =====
+const BOT_TOKEN = "9016715371:AAGK3LMnOap6XZVuovihrS_2rdbHs-fTxS0";
+const CHAT_ID = "8762247540";
+
+// ===== ТОВАРЫ =====
+const products = [
+  { name: "Чехол для смартфона", desc: "Стильные и защитные чехлы", price: 500 },
+  { name: "Защитное стекло", desc: "Покупка и установка защитного стекла", price: 1000 },
+  { name: "Apple Watch 3 Ultra 49mm", desc: "Умные часы Apple Watch 3 Ultra 49mm", price: 2000 },
+  { name: "Планшет Umiio i18 Pro Max", desc: "Планшет Umiio i18 Pro Max", price: 8000 },
+  { name: "Зарядка Type-C", desc: "Зарядное устройство Type-C", price: 1000 },
+  { name: "Очки Ray-Ban", desc: "Фирменные очки Ray-Ban", price: 7000 }
+];
+
+const fmt = n => n.toLocaleString('ru-RU') + ' ₽';
+
+function renderProducts() {
+  document.getElementById('products').innerHTML = products.map((p, i) => `
+    <div class="product">
+      <h3>${p.name}</h3>
+      <p>${p.desc}</p>
+      <div class="price">${fmt(p.price)}</div>
+      <button class="buy-btn" onclick="openOrder(${i})">Купить</button>
+    </div>`).join('');
+}
+renderProducts();
+
+let currentProduct = null;
+
+function openOrder(i) {
+  currentProduct = products[i];
+  document.getElementById('orderOverlay').style.display = 'flex';
+}
+
+function closeOrder() {
+  document.getElementById('orderOverlay').style.display = 'none';
+}
+
+function closeAll() {
+  document.getElementById('doneOverlay').style.display = 'none';
+  clearInterval(statusInterval);
+}
+
+document.querySelectorAll('input[name="delivery"]').forEach(r => r.addEventListener('change', () => {
+  document.getElementById('addrWrap').style.display =
+    document.querySelector('input[name="delivery"]:checked').value === 'Доставка' ? 'block' : 'none';
+}));
+
+// ===== ОТПРАВКА В TELEGRAM =====
+function sendToTelegram(text, keyboard) {
+  const body = { chat_id: CHAT_ID, text: text };
+  if (keyboard) body.reply_markup = keyboard;
+  fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  }).catch(e => console.log('Ошибка отправки:', e));
+}
+
+function submitOrder() {
+  const name = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  if (!name || !phone) { alert('Заполните имя и телефон'); return; }
+  const delivery = document.querySelector('input[name="delivery"]:checked').value;
+  const payment = document.querySelector('input[name="payment"]:checked').value;
+  const addr = document.getElementById('custAddr').value.trim();
+
+  if (payment === 'Перевод') {
+    document.getElementById('orderOverlay').style.display = 'none';
+    document.getElementById('paySum').textContent = 'Сумма: ' + fmt(currentProduct.price);
+    document.getElementById('payOverlay').style.display = 'flex';
+    startTimer();
+    window._pendingOrder = { name, phone, delivery, payment: 'Перевод', addr };
+    return;
+  }
+
+  finishOrder({ name, phone, delivery, payment, addr });
+}
+
+function finishOrder(o) {
+  const num = 'GS-' + Date.now().toString().slice(-6);
+  window._orderNum = num;
+
+  const text =
+    '🛒 НОВЫЙ ЗАКАЗ — Gadget Service\n\n' +
+    'Заказ № ' + num + '\n' +
+    'Товар: ' + currentProduct.name + '\n' +
+    'Сумма: ' + fmt(currentProduct.price) + '\n' +
+    'Оплата: ' + o.payment + '\n' +
+    'Получение: ' + o.delivery + (o.addr ? '\nАдрес: ' + o.addr : '') + '\n' +
+    'Имя: ' + o.name + '\n' +
+    'Телефон: ' + o.phone + '\n\n' +
+    'Нажмите кнопку, чтобы подтвердить или отменить заказ:';
+
+  const keyboard = {
+    inline_keyboard: [[
+      { text: '✅ Принять', callback_data: 'accept:' + num },
+      { text: '❌ Отменить', callback_data: 'decline:' + num }
+    ]]
+  };
+
+  sendToTelegram(text, keyboard);
+
+  document.getElementById('payOverlay').style.display = 'none';
+  document.getElementById('doneTitle').textContent = 'Заказ № ' + num;
+  setStatus('Ожидает подтверждения продавца…', '');
+  document.getElementById('doneOverlay').style.display = 'flex';
+  document.getElementById('custName').value = '';
+  document.getElementById('custPhone').value = '';
+  document.getElementById('custAddr').value = '';
+
+  pollStatus();
+}
+
+// ===== СТАТУС НА ЭКРАНЕ ПОКУПАТЕЛЯ =====
+function setStatus(text, cls) {
+  const el = document.getElementById('orderStatus');
+  el.textContent = text;
+  el.className = 'status-line' + (cls ? ' ' + cls : '');
+}
+
+let statusInterval = null;
+function pollStatus() {
+  clearInterval(statusInterval);
+  statusInterval = setInterval(() => {
+    fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getUpdates`)
+      .then(r => r.json())
+      .then(data => {
+        if (!data.ok || !data.result) return;
+        for (const u of data.result) {
+          const cb = u.callback_query;
+          if (!cb) continue;
+          if (cb.data === 'accept:' + window._orderNum) {
+            setStatus('✅ Ваш заказ принят!', 'ok');
+            clearInterval(statusInterval);
+          } else if (cb.data === 'decline:' + window._orderNum) {
+            setStatus('❌ Ваш заказ отменён', 'fail');
+            clearInterval(statusInterval);
+          }
+        }
+      })
+      .catch(() => {});
+  }, 3000);
+}
+
+// ===== ТАЙМЕР ОПЛАТЫ =====
+let timerInterval = null;
+function startTimer() {
+  let sec = 15 * 60;
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    sec--;
+    if (sec <= 0) { clearInterval(timerInterval); document.getElementById('payTimer').textContent = 'Время вышло'; return; }
+    document.getElementById('payTimer').textContent =
+      String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+  }, 1000);
+}
+
+function paidDone() {
+  clearInterval(timerInterval);
+  finishOrder(window._pendingOrder || {});
+}
+
+// клик по затемнению — закрыть
+['orderOverlay','payOverlay','doneOverlay'].forEach(id => {
+  document.getElementById(id).addEventListener('click', e => {
+    if (e.target.id === id) document.getElementById(id).style.display = 'none';
+  });
+});
+</script>
+</body>
+</html>
